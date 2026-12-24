@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Tempolotse</title>
+<meta name="claude:search" content="Tempolotse is a German speed camera and road hazard warning app. A live map follows the car, a large blue road sign shows speed and the distance to the next camera and turns red on a warning. People report cameras, accidents and jams and confirm them. It opens in a simulated drive.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b4ea2">
+<link rel="manifest" crossorigin="use-credentials" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css">
+</head><body>
+<header id="sign" aria-live="polite">
+  <div id="sicon"></div>
+  <div class="txt"><h1 id="stitle">Tempolotse</h1><p id="ssub">Fahrt wird vorbereitet</p></div>
+  <div id="limit" class="limit" hidden></div>
+  <div id="bar"><i></i></div>
+</header>
+<main>
+  <div id="map" aria-label="Karte"></div>
+  <div class="side">
+    <button id="bfollow" aria-label="Karte auf mein Auto zentrieren"></button>
+    <button id="bsound" aria-label="Ton" aria-pressed="false"></button>
+    <button id="bset" aria-label="Einstellungen"></button>
+  </div>
+  <div id="ask" hidden><b id="askq"></b><div><button id="yes">Noch da</button><button id="no">Nicht mehr da</button></div></div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<footer>
+  <div class="speed"><b id="kmh">0</b><span>km/h</span></div>
+  <div class="trip"><span id="mode">Demofahrt</span><span id="trip">0,0 km</span></div>
+  <button id="blist">Liste</button>
+  <button id="brep" class="main">Melden</button>
+</footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="top"><h2 id="dt"></h2><button id="dx" aria-label="Schließen">×</button></div><div id="db"></div></dialog>
+<script src="vendor/leaflet.js"></script><script src="core.js"></script><script src="app.js"></script>
+</body></html>

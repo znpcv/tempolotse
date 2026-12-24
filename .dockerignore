@@ -1,0 +1,6 @@
+.env
+backup
+test
+reports.json*
+node_modules
+.git

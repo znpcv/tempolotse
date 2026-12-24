@@ -1,0 +1,16 @@
+{$DOMAIN} {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+		-Server
+	}
+	# Passwortschutz für den privaten Test. Für alle öffnen: diese drei Zeilen löschen.
+	basic_auth {
+		{$APP_USER} {$APP_HASH}
+	}
+	reverse_proxy app:8080
+}

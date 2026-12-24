@@ -1,0 +1,5 @@
+.env
+backup/
+reports.json
+reports.json.tmp
+node_modules
